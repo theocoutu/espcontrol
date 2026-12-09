@@ -174,7 +174,7 @@ void copy_frame(FrameSnapshot &frame) {
   FlushCapture capture{frame};
   if (display != NULL && capture_flush != NULL)
   {
-    lv_display_add_event_cb(display, capture_flush, LV_EVENT_FLUSH_START, &capture)
+    lv_display_add_event_cb(display, capture_flush, LV_EVENT_FLUSH_START, &capture);
     if (capture != NULL)
     {
       lv_obj_invalidate(lv_display_get_screen_active(display));
