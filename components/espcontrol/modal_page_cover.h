@@ -84,9 +84,11 @@ inline void attach(lv_obj_t *panel) {
   auto filter = static_cast<lv_event_code_t>(LV_EVENT_COVER_CHECK | LV_EVENT_PREPROCESS);
   if (!lv_obj_add_event_cb(marker, check, filter, panel) ||
       !lv_obj_add_event_cb(marker, detach_panel, LV_EVENT_DELETE, panel) ||
-      !lv_obj_add_event_cb(panel, delete_marker, LV_EVENT_DELETE, marker) ||
-      !lv_display_add_event_cb(display, follow_screen, LV_EVENT_SCREEN_LOADED, marker))
+      !lv_obj_add_event_cb(panel, delete_marker, LV_EVENT_DELETE, marker)
+  )
     lv_obj_delete(marker);
+  
+  lv_display_add_event_cb(display, follow_screen, LV_EVENT_SCREEN_LOADED, marker);
 }
 
 }  // namespace espcontrol::modal_page_cover
