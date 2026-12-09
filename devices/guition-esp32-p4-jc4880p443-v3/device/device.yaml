@@ -146,6 +146,8 @@ esp32_hosted:
   # Use the lower SDIO clock for reliable ESP32-C6 communication across
   # production panels; camera transfers remain supported at this speed.
   sdio_frequency: 20MHz
+  
+  active_high: false
 
 # ---------------------------------------------------------------------------
 # PSRAM (video frame buffer memory)
