@@ -11,7 +11,7 @@ packages:
 
 esphome:
   project:
-    name: jtenniswood.espcontrol
+    name: theocoutu.espcontrol
     version: "${firmware_version}"
 
 dashboard_import:
