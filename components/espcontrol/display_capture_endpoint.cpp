@@ -172,10 +172,10 @@ void copy_frame(FrameSnapshot &frame) {
   // physical rotation. No DSI driver override or persistent frame buffer is
   // needed, and the active screen, modals and top layer compose as usual.
   FlushCapture capture{frame};
-  if (display != NULL && capture_flush != NULL)
+  if (display != NULL) //&& capture_flush != NULL) // function won't be null
   {
     lv_display_add_event_cb(display, capture_flush, LV_EVENT_FLUSH_START, &capture);
-    if (capture != NULL)
+    if (capture.frame.pixels != NULL)
     {
       lv_obj_invalidate(lv_display_get_screen_active(display));
       lv_refr_now(display);
